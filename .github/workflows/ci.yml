@@ -1,0 +1,27 @@
+name: CI
+# Checks every pull request (and is reused by the deploy): the Pages Functions must
+# compile, and the database scripts must run cleanly on a fresh local D1.
+on:
+  pull_request:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+      - name: Install the locked wrangler
+        run: npm ci --no-audit --no-fund
+      - name: Build the Pages Functions
+        run: npx wrangler pages functions build --outdir "$RUNNER_TEMP/functions-build"
+      - name: Database scripts run on a fresh database
+        run: |
+          npx wrangler d1 execute givebackdecals --local --file=schema.sql
+          npx wrangler d1 execute givebackdecals --local --file=schema.sql   # running it again must be harmless

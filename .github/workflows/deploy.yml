@@ -1,0 +1,105 @@
+name: Deploy to Cloudflare Pages (merge to main)
+# Runs on every push to main (a merged pull request). Secrets come from the GitHub
+# environment named `production`:
+#   CLOUDFLARE_API_TOKEN   token with Account > Cloudflare Pages: Edit and Account > D1: Edit
+#   CLOUDFLARE_ACCOUNT_ID  your Cloudflare account id
+#   ADMIN_PASSWORD         the password for /admin
+#   RESEND_API_KEY         optional, emails store requests to the owner
+# The first run creates the Pages project and the D1 database.
+# Later runs never touch the requests saved in /admin.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  test:
+    uses: ./.github/workflows/ci.yml
+
+  deploy:
+    needs: test
+    runs-on: ubuntu-latest
+    environment: production
+    env:
+      PROJECT: ${{ vars.CF_PAGES_PROJECT || 'givebackdecals' }}
+      DB_NAME: givebackdecals
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+      # Installs run in a step of their own, with no secrets in its environment.
+      - name: Install the locked wrangler (no secrets in this step)
+        run: npm ci --no-audit --no-fund
+
+      - name: Check required secrets (before anything is deployed)
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          ADMIN_PASSWORD: ${{ secrets.ADMIN_PASSWORD }}
+        run: .github/scripts/check-deploy-secrets.sh
+
+      - name: Find or create the database, and point wrangler.toml at it
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          id="$(npx wrangler d1 list --json | node -e 'const l=JSON.parse(require("fs").readFileSync(0,"utf8"));const d=l.find(x=>x.name===process.argv[1]);process.stdout.write(d?d.uuid:"")' "$DB_NAME")"
+          if [ -z "$id" ]; then
+            echo "Creating D1 database $DB_NAME"
+            npx wrangler d1 create "$DB_NAME" >/dev/null
+            id="$(npx wrangler d1 list --json | node -e 'const l=JSON.parse(require("fs").readFileSync(0,"utf8"));const d=l.find(x=>x.name===process.argv[1]);process.stdout.write(d?d.uuid:"")' "$DB_NAME")"
+          fi
+          [ -n "$id" ] || { echo "::error::Could not find or create the D1 database $DB_NAME"; exit 1; }
+          sed -i "s/^database_id = .*/database_id = \"$id\"/" wrangler.toml
+          sed -i "s/^name = .*/name = \"$PROJECT\"/" wrangler.toml
+          echo "Using D1 database $id"
+
+      - name: Update the database tables
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          npx wrangler d1 execute "$DB_NAME" --remote --file=schema.sql --yes
+
+      # Pages secrets only reach deployments made after they are set, so they go on first.
+      - name: Set the site's secrets (before deploying, so the new deployment gets them)
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          ADMIN_PASSWORD: ${{ secrets.ADMIN_PASSWORD }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          MAIL_FROM: ${{ vars.MAIL_FROM }}
+        run: |
+          npx wrangler pages project create "$PROJECT" --production-branch main 2>/dev/null || true
+          printf '%s' "$ADMIN_PASSWORD" | npx wrangler pages secret put ADMIN_PASSWORD --project-name "$PROJECT"
+          if [ -n "$RESEND_API_KEY" ]; then
+            printf '%s' "$RESEND_API_KEY" | npx wrangler pages secret put RESEND_API_KEY --project-name "$PROJECT"
+          fi
+          if [ -n "$MAIL_FROM" ]; then
+            printf '%s' "$MAIL_FROM" | npx wrangler pages secret put MAIL_FROM --project-name "$PROJECT"
+          fi
+
+      - name: Deploy to Cloudflare Pages (production branch)
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          npx wrangler pages deploy --project-name "$PROJECT" --branch main --commit-dirty=true
+
+      - name: Check the live site
+        run: |
+          url="https://$PROJECT.pages.dev"
+          for i in $(seq 1 12); do
+            if curl -fsS -m 20 "$url/" | grep -q 'Give Back Decals'; then echo "$url is live"; exit 0; fi
+            sleep 10
+          done
+          echo "::error::$url did not load after deploying"; exit 1

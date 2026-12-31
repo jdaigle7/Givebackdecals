@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Give Back Decals admin</title><link rel="icon" href="/img/icon.png"><link rel="stylesheet" href="/css/base.css">
+<style>body{font-family:system-ui,sans-serif;color:#14161c;background:#fff}main{width:min(760px,100% - 32px);margin:24px auto 80px;display:grid;gap:28px}.top{display:flex;align-items:center;gap:14px}.top img{width:52px}.top h1{font-size:26px;margin-right:auto}h2{font-size:22px;margin-bottom:12px}.btn{background:#0d47b8;color:#fff;min-height:44px;padding:8px 20px}.plain{background:none;color:#0d47b8;text-decoration:underline;padding:8px}#list{display:grid}#list li{border-top:1px solid #c9ced8;padding:18px 0}#list p{margin:4px 0;white-space:pre-wrap;overflow-wrap:anywhere}small{color:#565c69;font-size:14px}[hidden]{display:none!important}</style></head><body><main>
+<div class="top"><img src="/img/mark.webp" alt=""><h1>Give Back Decals admin</h1><button class="btn plain" id="out" hidden>Log out</button></div>
+<form id="login" hidden><p><label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password" required></p><button class="btn">Log in</button></form>
+<p id="note" role="status"></p>
+<div id="app" hidden><section><h2>Store requests</h2><ul id="list"></ul></section><form id="mail" style="margin-top:36px"><h2>Email me new requests at</h2><p><label for="to">Email address</label><input id="to" type="email"></p><small id="ready"></small><button class="btn">Save</button></form></div>
+</main><script>
+{
+  const $ = (i) => document.getElementById(i), note = (t) => ($('note').textContent = t || '');
+  const api = async (path, method = 'GET', body) => { const r = await fetch('/api/admin/' + path, { method, headers: { 'Content-Type': 'application/json' }, body: body && JSON.stringify(body) }), d = await r.json().catch(() => ({})); if (!r.ok) throw Object.assign(new Error(d.error || 'Something went wrong.'), { status: r.status }); return d; };
+  const el = (tag, text) => { const e = document.createElement(tag); e.textContent = text; return e; };
+  async function load() {
+    let s;
+    try { s = await api('state'); } catch (e) { $('app').hidden = $('out').hidden = true; $('login').hidden = false; if (e.status !== 401) note(e.message); return; }
+    $('login').hidden = true; $('app').hidden = $('out').hidden = false;
+    $('to').value = s.notify_email;
+    $('ready').textContent = s.email_ready ? 'Email is set up.' : 'Email is not set up yet (RESEND_API_KEY). Requests are still saved here.';
+    $('list').replaceChildren(...(s.requests.length ? s.requests.map((r) => {
+      const li = document.createElement('li'), del = el('button', 'Delete');
+      li.append(el('h3', r.group_name ? `${r.group_name} (${r.name})` : r.name), el('small', new Date(r.created_at.replace(' ', 'T') + 'Z').toLocaleString()), el('p', [r.email, r.phone].filter(Boolean).join(' · ')), el('p', r.notes));
+      del.className = 'btn plain'; del.type = 'button';
+      del.onclick = async () => { if (del.textContent === 'Delete') { del.textContent = 'Delete for good?'; return; } try { await api('requests/' + r.id, 'DELETE'); load(); } catch (e) { note(e.message); } };
+      li.append(del); return li;
+    }) : [el('li', 'No requests yet.')]));
+  }
+  $('login').onsubmit = async (e) => { e.preventDefault(); note(); try { await api('login', 'POST', { password: $('pw').value }); $('pw').value = ''; load(); } catch (x) { note(x.message); } };
+  $('mail').onsubmit = async (e) => { e.preventDefault(); try { await api('settings', 'PUT', { notify_email: $('to').value }); note('Saved.'); } catch (x) { note(x.message); } };
+  $('out').onclick = async () => { await api('logout', 'POST'); load(); };
+  load();
+}
+</script></body></html>

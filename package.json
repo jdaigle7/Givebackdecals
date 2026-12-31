@@ -1,0 +1,22 @@
+{
+  "name": "givebackdecals",
+  "version": "1.0.0",
+  "description": "Give Back Decals website",
+  "scripts": {
+    "dev": "wrangler pages dev",
+    "db:local": "wrangler d1 execute givebackdecals --local --file=schema.sql",
+    "deploy": "wrangler pages deploy"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jdaigle7/givebackdecals.git"
+  },
+  "bugs": {
+    "url": "https://github.com/jdaigle7/givebackdecals/issues"
+  },
+  "homepage": "https://github.com/jdaigle7/givebackdecals#readme",
+  "devDependencies": {
+    "wrangler": "^4.176.0"
+  },
+  "private": true
+}
