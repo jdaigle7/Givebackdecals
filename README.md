@@ -16,18 +16,23 @@ Right now `/` shows **four sample designs** with a switcher: Ribbon, Brush, Peel
 
 ## Deploying
 
-Merging into `main` deploys to Cloudflare Pages through GitHub Actions, the same way as Simple Body Solutions. The first run creates the Pages project and the database, and the site goes live at `https://givebackdecals.pages.dev` (kept out of search results).
+| When | Where it goes | Database |
+|---|---|---|
+| A pull request to `main` is opened or updated | Staging: `https://staging.givebackdecals.pages.dev` | `givebackdecals-staging` |
+| A pull request is merged into `main` | Live: `https://givebackdecals.pages.dev` and the real domain | `givebackdecals` |
 
-One-time setup, before the first merge. In this repo: Settings → Environments → New environment → `production`, then add these secrets:
+GitHub Actions does both with the same script (`.github/scripts/deploy-site.sh`), after the same checks. The first run creates the Pages project and each database. There is one staging site, so it shows the pull request that was pushed last. Requests sent on staging stay in staging's own database and are never emailed. Both `pages.dev` addresses are kept out of search results. Pull requests from forks are checked but not deployed.
+
+One-time setup, before the first pull request. In this repo: Settings → Environments, make two environments, `staging` and `production`, and add these secrets to **each**:
 
 | Secret | What it is |
 |---|---|
-| `CLOUDFLARE_API_TOKEN` | Cloudflare → My Profile → API Tokens → Custom token with **Account › Cloudflare Pages › Edit** and **Account › D1 › Edit** |
-| `CLOUDFLARE_ACCOUNT_ID` | Shown on Cloudflare's Workers & Pages page |
-| `ADMIN_PASSWORD` | The password for `/admin`, at least 10 characters |
-| `RESEND_API_KEY` | Optional. Emails each request. Make the [Resend](https://resend.com) account with the owner's email address, because without a verified domain it only delivers there |
+| `CLOUDFLARE_API_TOKEN` | Cloudflare → My Profile → API Tokens → Custom token with **Account › Cloudflare Pages › Edit** and **Account › D1 › Edit**. The same token works in both |
+| `CLOUDFLARE_ACCOUNT_ID` | Shown on Cloudflare's Workers & Pages page. The same in both |
+| `ADMIN_PASSWORD` | The password for `/admin`, at least 10 characters. Use a different one for staging |
+| `RESEND_API_KEY` | Optional, `production` only. Emails each request. Make the [Resend](https://resend.com) account with the owner's email address, because without a verified domain it only delivers there |
 
-Optional variables: `CF_PAGES_PROJECT` (defaults to `givebackdecals`) and `MAIL_FROM`.
+Optional variables: `CF_PAGES_PROJECT` (defaults to `givebackdecals`; set it as a repository variable so both use it) and `MAIL_FROM` (`production` only). If `givebackdecals.pages.dev` is already taken by someone else, set `CF_PAGES_PROJECT` to another name.
 
 To add a domain: Cloudflare → Workers & Pages → givebackdecals → Custom domains.
 
