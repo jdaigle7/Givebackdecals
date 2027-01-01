@@ -40,11 +40,11 @@ One-time setup, before the first pull request. In this repo: Settings → Enviro
 | `CLOUDFLARE_API_TOKEN` | Cloudflare → My Profile → API Tokens → Custom token with **Account › Cloudflare Pages › Edit** and **Account › D1 › Edit**. The same token works in both |
 | `CLOUDFLARE_ACCOUNT_ID` | Shown on Cloudflare's Workers & Pages page. The same in both |
 | `ADMIN_PASSWORD` | The password for `/admin`, at least 10 characters. Use a different one for staging |
-| `RESEND_API_KEY` | Optional, `production` only. Emails each request. Make the [Resend](https://resend.com) account with the owner's email address, because without a verified domain it only delivers there |
+| `RESEND_API_KEY` | Optional, `production` only. Emails each request. The key of a [Resend](https://resend.com) account where `givebackdecals.com` shows as verified under Domains. Emails come from `requests@givebackdecals.com` |
 
 If a deploy failed because a secret was missing, add it, then open the failed run under Actions and choose **Re-run failed jobs**.
 
-Optional variables: `CF_PAGES_PROJECT` (defaults to `givebackdecals`; set it as a repository variable so both use it) and `MAIL_FROM` (`production` only). If `givebackdecals.pages.dev` is already taken by someone else, set `CF_PAGES_PROJECT` to another name.
+Optional variables: `CF_PAGES_PROJECT` (defaults to `givebackdecals`; set it as a repository variable so both use it) and `MAIL_FROM` (`production` only), to send from another address. If `givebackdecals.pages.dev` is already taken by someone else, set `CF_PAGES_PROJECT` to another name.
 
 To add a domain: Cloudflare → Workers & Pages → givebackdecals → Custom domains.
 
