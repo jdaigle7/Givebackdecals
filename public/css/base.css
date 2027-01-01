@@ -21,9 +21,6 @@ input,textarea{width:100%;font:inherit;font-size:16px;padding:13px 15px;border-r
 textarea{resize:vertical}
 form .btn{justify-self:start}
 #msg:empty{display:none}
-/* Marks words that are waiting for real facts from the owner. */
-.todo{border:2px dashed currentColor;border-radius:16px;padding:20px 22px}
-.todo b:first-child{display:block;font-size:14px;margin-bottom:6px}
 .rise{opacity:0;transform:translateY(36px);transition:opacity .7s,transform .8s cubic-bezier(.2,.8,.2,1)}
 .rise.in,.still .rise{opacity:1;transform:none}
 @media(max-width:760px){header nav{display:none}form .two{grid-template-columns:1fr}body{font-size:16px}}
@@ -34,8 +31,6 @@ form .btn{justify-self:start}
 .open p{font-size:19px;margin-top:12px}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:36px}
 .duo h3{font-size:26px;margin-bottom:12px}
-blockquote{margin:0 0 20px;font-size:clamp(19px,2vw,25px);line-height:1.45}
-.story .todo{display:inline-block;padding:10px 18px;font-size:15px;font-weight:600;margin-top:4px}
 .about h2{margin-bottom:26px}
 @media(max-width:760px){.duo{grid-template-columns:1fr}[data-gives] li{font-size:16px}}
 [data-gives] b{flex:none}

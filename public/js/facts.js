@@ -1,4 +1,4 @@
-// Real facts from the Give Back Decals Facebook page, used by every design. Update them here.
+// Real facts from the Give Back Decals Facebook page. Update them here.
 const FACTS = {
   // Give-backs for December 2026, from the December 17 post.
   gives: [['Bowdoin Central School', 390], ['Kings High School Hockey', 355], ['Merrymeeting Soccer Club', 280], ['Region 10 Technical High School', 270], ['Friends of Williams-Cone', 228], ['MAMS Music', 70], ['MTA Field Hockey', 65], ['Ararat TEAN', 60], ['Margaret Chase Smith Elementary PTG', 45]],

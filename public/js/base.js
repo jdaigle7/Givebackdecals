@@ -1,4 +1,4 @@
-// Shared by all four designs: garment drawings, scroll progress, link scrolling, request form.
+// The homepage's garment drawings, scroll progress, link scrolling, request form.
 const GB = (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -48,9 +48,8 @@ const GB = (() => {
   const item = (kind, t = ['YOUR', 'LOGO'], c = '#1660c8', i) =>
     `<svg viewBox="0 0 200 200" aria-hidden="true" class="item ${kind}">${draw[kind](t, c, i || (isLight(c) ? '#14161c' : '#ffffff'))}</svg>`;
 
-  // How far a tall section has scrolled past, 0 to 1. Calls fn(p) on every scroll.
+  // Calls fn on every scroll and resize.
   const watchers = [];
-  const pin = (el, fn) => watchers.push(() => { const r = el.getBoundingClientRect(); fn(reduce ? 1 : clamp(-r.top / Math.max(1, r.height - innerHeight)), r); });
   const onScroll = (fn) => watchers.push(fn);
   let tick = false;
   const run = () => { tick = false; watchers.forEach((f) => f()); };
@@ -65,7 +64,7 @@ const GB = (() => {
       const [k, c, i] = el.dataset.item.split(',');
       el.innerHTML = item(k, (el.dataset.text || 'YOUR|LOGO').split('|'), c, i);
     });
-    // Jump links scroll inside this page, also when it is shown in the sample viewer.
+    // Jump links scroll inside this page.
     document.addEventListener('click', (e) => {
       const a = e.target.closest('a[href^="#"]');
       const to = a && document.getElementById(a.getAttribute('href').slice(1));
@@ -82,7 +81,7 @@ const GB = (() => {
     addEventListener('load', run);
   }
 
-  // The request form. In the sample files (no server) it says so instead of pretending to send.
+  // The request form. In a preview file (no server) it says so instead of pretending to send.
   function form() {
     const slot = document.getElementById('form');
     if (!slot) return;
@@ -99,7 +98,7 @@ const GB = (() => {
     f.addEventListener('submit', async (e) => {
       e.preventDefault();
       if (!f.email.value.trim() && !f.phone.value.trim()) { msg.textContent = 'Please add an email or a phone number so we can reach you.'; f.email.focus(); return; }
-      if (self.GB_SAMPLE || /claude/.test(location.hostname) || !location.protocol.startsWith('http')) { msg.textContent = "This is a sample, so nothing was sent. The form works on the live site."; return; }
+      if (self.GB_PREVIEW || /claude/.test(location.hostname) || !location.protocol.startsWith('http')) { msg.textContent = "This is a preview, so nothing was sent. The form works on the live site."; return; }
       const btn = f.querySelector('button');
       btn.disabled = true; msg.textContent = 'Sending…';
       try {
@@ -110,5 +109,5 @@ const GB = (() => {
       } catch (err) { msg.textContent = err.message; } finally { btn.disabled = false; }
     });
   }
-  return { item, shade, isLight, clamp, esc, pin, onScroll, start, reduce };
+  return { clamp, onScroll, start, reduce };
 })();

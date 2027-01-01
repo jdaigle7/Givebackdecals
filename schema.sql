@@ -16,3 +16,12 @@ CREATE TABLE IF NOT EXISTS settings (
   value TEXT NOT NULL
 );
 INSERT OR IGNORE INTO settings (key, value) VALUES ('notify_email', 'givebackdecals@gmail.com');
+
+-- Photos uploaded in /admin. What the owner writes there is in settings (see functions/_lib/content.js).
+-- AUTOINCREMENT matters: browsers keep /photo/<id> for good, so an id must never be used twice.
+CREATE TABLE IF NOT EXISTS photos (
+  id          INTEGER PRIMARY KEY AUTOINCREMENT,
+  type        TEXT NOT NULL,
+  data        BLOB NOT NULL,
+  created_at  TEXT NOT NULL DEFAULT (datetime('now'))
+);
