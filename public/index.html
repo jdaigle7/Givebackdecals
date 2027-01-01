@@ -97,7 +97,7 @@ footer{padding:40px 0;position:relative;z-index:2;background:#fff}footer .wrap{d
 <script>
 {
   const svg = document.getElementById('flow'), main = document.querySelector('main'), r1 = document.getElementById('r1'), r2 = document.getElementById('r2'), rg = document.getElementById('rg');
-  let len = 1, H = 0, W = 0;
+  let len = 1, lead = 0, intro = GB.reduce ? 1 : 0, H = 0, W = 0;
   // The ribbon weaves past each step, crossing to the open side of the page.
   const route = () => {
     if (main.offsetHeight === H && main.offsetWidth === W) return;
@@ -105,17 +105,24 @@ footer{padding:40px 0;position:relative;z-index:2;background:#fff}footer .wrap{d
     const top = main.getBoundingClientRect().top, at = (el, f) => { const r = el.getBoundingClientRect(); return r.top - top + r.height * f; };
     const small = W < 760, L = small ? 6 : W * 0.1, R = small ? W - 6 : W * 0.9, q = (s) => document.querySelector(s), li = [...document.querySelectorAll('.steps li')];
     const pts = [[R, at(q('.hero'), .8)], [L, at(q('.who'), .16)], [R, at(q('.who'), .98)], [R * .82, at(li[0], .5)], [L * 1.8, at(li[1], .5)], [R * .82, at(li[2], .5)], [L, at(q('.give'), .3)], [R, at(q('.make'), .12)], [L, at(q('.make'), .55)], ...(q('.reviews') ? [[R, at(q('.reviews'), .1)], [R, at(q('.reviews'), .9)]] : []), [R, at(q('.about'), .1)], [W * .5, H + 60]];
-    let d = `M${W + 80} ${pts[0][1] - 160}`, py = pts[0][1] - 160, px = W + 80;
+    // First it sweeps across the top, above the words, and leaves on the right. The rest comes back in from there.
+    const y = Math.min(at(q('.hero h1'), 0), at(q('.hero img'), 0)) / 2, from = pts[0][1] - 160;
+    let d = `M-80 ${y * .6}C${W * .3} ${y * .4} ${W * .6} ${y * 1.7} ${W + 80} ${y * .8}V${from}`;
+    r1.setAttribute('d', d); lead = r1.getTotalLength();
+    let py = from, px = W + 80;
     pts.forEach(([x, y]) => { const m = (y - py) * .5; d += `C${px} ${py + m} ${x} ${y - m} ${x} ${y}`; px = x; py = y; });
     svg.setAttribute('viewBox', `0 0 ${W} ${H}`); rg.setAttribute('y2', H);
     r1.setAttribute('d', d); r2.setAttribute('d', d); r1.setAttribute('stroke-width', small ? 30 : 74);
     len = r1.getTotalLength(); r1.style.strokeDasharray = r2.style.strokeDasharray = len;
   };
-  GB.onScroll(() => {
+  const draw = () => {
     route();
     const p = GB.reduce ? 1 : GB.clamp((innerHeight * .8 - main.getBoundingClientRect().top) / H + .02);
-    r1.style.strokeDashoffset = r2.style.strokeDashoffset = len * (1 - p);
-  });
+    r1.style.strokeDashoffset = r2.style.strokeDashoffset = len - intro * (lead + (len - lead) * p);
+  };
+  GB.onScroll(draw);
+  // The top part draws itself as soon as the page opens, then scrolling takes over.
+  if (!GB.reduce) requestAnimationFrame(function step(t) { step.t0 ??= t; const k = Math.min(1, (t - step.t0) / 1800); intro = 1 - (1 - k) ** 2; draw(); if (k < 1) requestAnimationFrame(step); });
   GB.start();
 }
 {
