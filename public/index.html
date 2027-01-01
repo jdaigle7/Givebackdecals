@@ -24,7 +24,7 @@ h1{font-size:clamp(42px,6.2vw,80px);font-weight:800;letter-spacing:-.03em}
 h2{font-size:clamp(32px,4.4vw,54px);font-weight:800;letter-spacing:-.025em}
 .hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center;min-height:min(760px,calc(100svh - 72px));padding-block:32px 60px}
 .hero p{font-size:20px;max-width:34em;margin:22px 0 30px}
-.hero img{width:100%;animation:float 7s ease-in-out infinite}
+.hero img{width:100%;margin-top:min(100px,12svh);animation:float 7s ease-in-out infinite}
 @keyframes float{50%{transform:translateY(-14px) rotate(-1.5deg)}}
 .who{padding:70px 0 40px}
 .who ul{background:#fff;border-radius:40px;display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:44px}
@@ -68,7 +68,7 @@ h2{font-size:clamp(32px,4.4vw,54px);font-weight:800;letter-spacing:-.025em}
 .ask{background:#0d47b8;color:#fff;padding:100px 0;z-index:2}.ask .wrap{display:grid;grid-template-columns:1fr 1.2fr;gap:60px}
 .ask p.lead{font-size:20px;margin-top:18px}.ask .btn{background:#ff7d12;color:#14161c}.ask .btn:hover{background:#ff9640}
 footer{padding:40px 0;position:relative;z-index:2;background:#fff}footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}footer img{width:130px}
-@media(max-width:760px){.reviews .card{max-width:calc(100% - 10px)}.hero .wrap,.give .wrap,.about .wrap,.ask .wrap{grid-template-columns:1fr;gap:34px}.hero .wrap{padding-top:10px;align-content:center}.hero img{order:-1}.who ul,.make ul{grid-template-columns:1fr 1fr;gap:20px}.steps li{padding:22px;gap:18px;margin-bottom:60px}.oval{width:58px;height:80px;font-size:27px}.steps h3{font-size:24px}.brand span{font-size:17px}}
+@media(max-width:760px){.reviews .card{max-width:calc(100% - 10px)}.hero .wrap,.give .wrap,.about .wrap,.ask .wrap{grid-template-columns:1fr;gap:34px}.hero .wrap{padding-top:10px;align-content:center}.hero img{order:-1;margin-top:36px}.who ul,.make ul{grid-template-columns:1fr 1fr;gap:20px}.steps li{padding:22px;gap:18px;margin-bottom:60px}.oval{width:58px;height:80px;font-size:27px}.steps h3{font-size:24px}.brand span{font-size:17px}}
 </style></head><body>
 <header><div class="wrap"><a class="brand" href="#top"><img src="/img/mark.webp" alt="" width="49" height="46"><span>Give Back Decals</span></a><nav aria-label="Main"><a href="#how">How it works</a><a href="#make">What we make</a><a href="#about">About</a></nav><a class="btn" href="#ask">Start a store</a></div></header>
 <main id="top">
