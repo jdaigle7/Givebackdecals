@@ -18,5 +18,6 @@
   "devDependencies": {
     "wrangler": "^4.176.0"
   },
-  "private": true
+  "private": true,
+  "type": "module"
 }
