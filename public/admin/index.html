@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Give Back Decals admin</title><link rel="icon" href="/img/icon.png"><link rel="stylesheet" href="/css/base.css">
+<style>
+body{font-family:system-ui,sans-serif;color:#14161c;background:#fff}
+main{width:min(760px,100% - 32px);margin:24px auto 80px;display:grid;gap:20px}
+.top{display:flex;align-items:center;gap:14px}.top img{width:52px}.top h1{font-size:26px;margin-right:auto}
+h2{font-size:22px;margin-bottom:8px}section{border-top:2px solid #14161c;padding:22px 0 34px}
+.btn{background:#0d47b8;color:#fff;min-height:44px;padding:8px 20px}.btn:disabled{opacity:.5;cursor:default}
+.plain{background:none;color:#0d47b8;text-decoration:underline;padding:8px}
+.soft{background:#e8eefb;color:#0d47b8}
+.help{color:#565c69;font-size:15px;margin-bottom:16px}small{color:#565c69;font-size:14px}
+.rows>li{border-top:1px solid #c9ced8;padding:18px 0;display:grid;gap:12px}
+.requests p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.tools{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.icon{min-width:44px;min-height:44px;border:0;border-radius:99px;background:#eef0f4;font:inherit;font-weight:700;cursor:pointer}.icon:disabled{opacity:.35;cursor:default}
+.photos{display:flex;flex-wrap:wrap;gap:12px}.photos:empty{display:none}
+.photos li{width:132px;display:grid;gap:6px}.photos img{width:132px;height:132px;object-fit:cover;border-radius:14px;background:#eef0f4}
+.photos .tools{justify-content:space-between;gap:0;flex-wrap:nowrap}.photos .icon{min-width:40px}
+.pair{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:end}
+select{font:inherit;font-size:16px;padding:12px;border-radius:12px;border:1.5px solid #767c8a;background:#fff;width:100%;min-height:50px}
+input[type=color]{width:64px;height:50px;padding:5px}
+.save{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:20px}.save span{font-weight:600;font-size:15px}
+.field{margin-bottom:14px}.file{position:relative;overflow:hidden}.file input{position:absolute;inset:0;opacity:0;cursor:pointer;font-size:100px}.file:focus-within{outline:3px solid #14161c;outline-offset:3px}
+[hidden]{display:none!important}
+</style></head><body><main>
+<div class="top"><img src="/img/mark.webp" alt=""><h1>Give Back Decals admin</h1><button class="btn plain" id="out" hidden>Log out</button></div>
+<form id="login" hidden><p><label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password" required></p><button class="btn">Log in</button></form>
+<p id="note" role="status"></p>
+<div id="app" hidden>
+<section class="requests"><h2>Store requests</h2><ul class="rows" id="list"></ul></section>
+<section id="items"></section><section id="owner"></section><section id="reviews"></section>
+<section><form id="mail"><h2>Email me new requests at</h2><p><label for="to">Email address</label><input id="to" type="email"></p><small id="ready"></small><button class="btn">Save</button></form></section>
+</div>
+</main><script src="/admin/admin.js"></script></body></html>

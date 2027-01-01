@@ -1,0 +1,46 @@
+name: Deploy to staging (pull request to main)
+# Every pull request to main is checked, then deployed to https://staging.<project>.pages.dev.
+# There is one staging site, so it shows whichever pull request was pushed last.
+# It has its own database and sends no email, so nothing done there reaches the live site.
+# Secrets come from the GitHub environment named `staging`:
+#   CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID, ADMIN_PASSWORD (for staging's own /admin)
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    uses: ./.github/workflows/ci.yml
+
+  deploy:
+    needs: test
+    # Pull requests from forks get no secrets, so they are only checked.
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    concurrency:
+      group: deploy-staging
+      cancel-in-progress: false
+    environment:
+      name: staging
+      url: https://staging.${{ vars.CF_PAGES_PROJECT || 'givebackdecals' }}.pages.dev
+    env:
+      PROJECT: ${{ vars.CF_PAGES_PROJECT || 'givebackdecals' }}
+      DB_NAME: givebackdecals
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          cache: 'npm'
+      # Installs run in a step of their own, with no secrets in its environment.
+      - name: Install the locked wrangler (no secrets in this step)
+        run: npm ci --no-audit --no-fund
+      - name: Deploy to staging
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          ADMIN_PASSWORD: ${{ secrets.ADMIN_PASSWORD }}
+        run: .github/scripts/deploy-site.sh staging

@@ -1,0 +1,38 @@
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+body{margin:0;overflow-x:clip;font-size:17px;line-height:1.55}
+h1,h2,h3,p,ol,ul,figure{margin:0;padding:0}
+h1,h2,h3{line-height:1.05;text-wrap:balance}
+ol,ul{list-style:none}
+img,svg{display:block;max-width:100%}
+img{height:auto}
+.item{width:100%;height:auto;overflow:visible}
+a{color:inherit}
+.wrap{width:min(1200px,100% - 40px);margin-inline:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:12px 26px;border:0;border-radius:99px;font:inherit;font-weight:700;text-decoration:none;cursor:pointer}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+header nav{display:flex;gap:26px}
+header nav a{text-decoration:none;font-weight:600;font-size:16px;padding:10px 0}
+header nav a:hover{text-decoration:underline;text-underline-offset:5px}
+form{display:grid;gap:16px}
+form .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
+input,textarea{width:100%;font:inherit;font-size:16px;padding:13px 15px;border-radius:12px;border:1.5px solid #767c8a;background:#fff;color:#14161c}
+textarea{resize:vertical}
+form .btn{justify-self:start}
+#msg:empty{display:none}
+.rise{opacity:0;transform:translateY(36px);transition:opacity .7s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.rise.in,.still .rise{opacity:1;transform:none}
+@media(max-width:760px){header nav{display:none}form .two{grid-template-columns:1fr}body{font-size:16px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+[data-gives] li{display:flex;justify-content:space-between;gap:20px;padding:9px 0;font-size:18px}
+[data-stores]{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+[data-stores] a{display:block;padding:12px 20px;border-radius:99px;font-weight:600;text-decoration:none}
+.open p{font-size:19px;margin-top:12px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:36px}
+.duo h3{font-size:26px;margin-bottom:12px}
+.about h2{margin-bottom:26px}
+@media(max-width:760px){.duo{grid-template-columns:1fr}[data-gives] li{font-size:16px}}
+[data-gives] b{flex:none}
+header .btn{flex:none;white-space:nowrap}
+@media(max-width:760px){.brand{font-size:16px!important;line-height:1.2}header .btn{padding:8px 16px!important}}
