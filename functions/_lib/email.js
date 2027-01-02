@@ -1,12 +1,12 @@
 // Emails a new store request to the owner through Resend. Needs the RESEND_API_KEY secret.
-// Without a verified domain, Resend only delivers to the address its account was made with.
+// Resend only sends from givebackdecals.com once that domain shows as verified in the Resend account.
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
 export async function sendRequestEmail(env, to, r) {
   if (!env.RESEND_API_KEY || !to) return false;
   const rows = [['Name', r.name], ['Group', r.group_name], ['Email', r.email], ['Phone', r.phone], ['Notes', r.notes]].filter(([, v]) => v);
   const body = {
-    from: env.MAIL_FROM || 'Give Back Decals website <onboarding@resend.dev>',
+    from: env.MAIL_FROM || 'Give Back Decals website <requests@givebackdecals.com>',
     to: [to],
     subject: `Store request: ${(r.group_name || r.name).replace(/\s+/g, ' ')}`,
     text: rows.map(([k, v]) => `${k}: ${v}`).join('\n'),

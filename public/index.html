@@ -73,26 +73,25 @@ footer{padding:40px 0;position:relative;z-index:2;background:#fff}footer .wrap{d
 <header><div class="wrap"><a class="brand" href="#top"><img src="/img/mark.webp" alt="" width="49" height="46"><span>Give Back Decals</span></a><nav aria-label="Main"><a href="#how">How it works</a><a href="#make">What we make</a><a href="#about">About</a></nav><a class="btn" href="#ask">Start a store</a></div></header>
 <main id="top">
 <svg id="flow" aria-hidden="true"><defs><linearGradient id="rg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#64e0c0"/><stop offset=".12" stop-color="#4ecbd9"/><stop offset=".25" stop-color="#009c9f"/><stop offset=".4" stop-color="#ff8a05"/><stop offset=".55" stop-color="#ff254c"/><stop offset=".7" stop-color="#cf3f88"/><stop offset=".85" stop-color="#2391e0"/><stop offset="1" stop-color="#0d47b8"/></linearGradient></defs><path id="r1" fill="none" stroke="url(#rg)" stroke-linecap="round"/><path id="r2" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="4" stroke-linecap="round"/></svg>
-<section class="hero"><div class="wrap"><div><h1>Wear what you love. Give back while you do it.</h1><p>We build online stores for Maine schools, teams and community groups. $5 from every item sold goes back to your program.</p><a class="btn" href="#ask">Start a store</a></div><img src="/img/logo-brush.webp" alt="Give Back Decals" width="1500" height="437"></div></section>
+<section class="hero"><div class="wrap"><div><h1>Wear what you love. Give back while you do it.</h1><p>We build online stores for Maine schools, teams and community groups.<!--promise--></p><a class="btn" href="#ask">Start a store</a></div><img src="/img/logo-brush.webp" alt="Give Back Decals" width="1500" height="437"></div></section>
 <section class="who"><div class="wrap"><h2>Made for groups like yours</h2><ul>
 <li><div data-item="hoodie,#009c9f" data-text="YOUR|TEAM"></div><h3>Sports teams</h3></li><li><div data-item="crew,#0d47b8" data-text="YOUR|SCHOOL"></div><h3>Schools and clubs</h3></li><li><div data-item="tee,#ff7d12" data-text="YOUR|SHOP"></div><h3>Businesses</h3></li><li><div data-item="decal,#c3085a" data-text="YOUR|CAUSE"></div><h3>Nonprofits and causes</h3></li></ul></div></section>
 <section class="steps" id="how"><div class="wrap"><h2 style="margin-bottom:70px">How it works</h2><ol>
 <li><span class="oval" style="background:#00868a"><i>1</i></span><div><h3>Tell us about your group</h3><p>Send your logo, your colors and what you'd like to offer.</p></div></li>
 <li><span class="oval" style="background:#d65a00"><i>2</i></span><div><h3>We build your store</h3><p>You get your own page with your logo on the items you picked.</p></div></li>
 <li><span class="oval" style="background:#0d47b8"><i>3</i></span><div><h3>Share one link</h3><p>Everyone picks their own size, color and placement, and orders for themselves. No paper forms to chase.</p></div></li></ol></div></section>
-<section class="give"><div class="wrap"><div class="rise"><h2>$1,763 given back in one month</h2><p>That's what these Maine schools, teams and groups earned in December 2026.</p></div><div class="bagtag rise"><ul data-gives></ul></div></div></section>
+<!--give-->
 <section class="make" id="make"><div class="wrap"><h2>What goes in your store</h2><ul>
 
 <!--items--></ul><!--more--></div></section>
 <section class="more"><div class="wrap"><h2>More ways to raise money</h2><div class="duo"><div><h3>Sponsor warm-up shirts</h3><p>Fans and local businesses buy a spot, and their name goes on the back of a player's shirt. The spots raise money for the program, and we build a give-back into the shirt price too.</p></div><div><h3>Team orders</h3><p>Outfit the whole team at once and save. Kings Hockey ordered 45 warm-up sets, each with a shirt and shorts, and saved $450.</p></div></div></div></section>
-<section class="open"><div class="wrap"><h2>Shop an open store</h2><p>Every order gives back to that group.</p><ul data-stores></ul></div></section>
+<!--stores-->
 <!--reviews-->
 <section class="about" id="about"><div class="wrap"><!--owner--></div></section>
 </main>
 <section class="ask" id="ask"><div class="wrap"><div><h2>Let's start your store</h2><p class="lead">Spring sports, school spirit wear, booster clubs, local organizations: let's start connecting now. Tell us who it's for and we'll be in touch.</p><p class="lead">Or write to <a href="mailto:givebackdecals@gmail.com">givebackdecals@gmail.com</a>.</p></div><div id="form"></div></div></section>
 <footer><div class="wrap"><img src="/img/logo-people.webp" alt="Give Back Decals" width="130" height="130"><p>Bowdoin, Maine · <a href="mailto:givebackdecals@gmail.com">givebackdecals@gmail.com</a> · <a href="https://www.facebook.com/share/1HEVWSdgpD/" target="_blank" rel="noopener">Facebook</a></p></div></footer>
 <dialog id="viewer" aria-label="Photos of our work"><div class="bar"><p></p><button type="button">Close</button></div><img alt=""><div><button type="button" data-step="-1" aria-label="Previous photo">←</button> <button type="button" data-step="1" aria-label="Next photo">→</button></div></dialog>
-<script src="/js/facts.js"></script>
 <script src="/js/base.js"></script>
 <script>
 {
@@ -104,7 +103,7 @@ footer{padding:40px 0;position:relative;z-index:2;background:#fff}footer .wrap{d
     H = main.offsetHeight; W = main.offsetWidth;
     const top = main.getBoundingClientRect().top, at = (el, f) => { const r = el.getBoundingClientRect(); return r.top - top + r.height * f; };
     const small = W < 760, L = small ? 6 : W * 0.1, R = small ? W - 6 : W * 0.9, q = (s) => document.querySelector(s), li = [...document.querySelectorAll('.steps li')];
-    const pts = [[R, at(q('.hero'), .8)], [L, at(q('.who'), .16)], [R, at(q('.who'), .98)], [R * .82, at(li[0], .5)], [L * 1.8, at(li[1], .5)], [R * .82, at(li[2], .5)], [L, at(q('.give'), .3)], [R, at(q('.make'), .12)], [L, at(q('.make'), .55)], ...(q('.reviews') ? [[R, at(q('.reviews'), .1)], [R, at(q('.reviews'), .9)]] : []), [R, at(q('.about'), .1)], [W * .5, H + 60]];
+    const pts = [[R, at(q('.hero'), .8)], [L, at(q('.who'), .16)], [R, at(q('.who'), .98)], [R * .82, at(li[0], .5)], [L * 1.8, at(li[1], .5)], [R * .82, at(li[2], .5)], ...(q('.give') ? [[L, at(q('.give'), .3)]] : []), [R, at(q('.make'), .12)], [L, at(q('.make'), .55)], ...(q('.reviews') ? [[R, at(q('.reviews'), .1)], [R, at(q('.reviews'), .9)]] : []), [R, at(q('.about'), .1)], [W * .5, H + 60]];
     // First it sweeps across the top, above the words, and leaves on the right. The rest comes back in from there.
     const y = Math.min(at(q('.hero h1'), 0), at(q('.hero img'), 0)) / (small ? 2.8 : 2), from = pts[0][1] - 160;
     let d = `M-80 ${y * .6}C${W * .3} ${y * .4} ${W * .6} ${y * 1.7} ${W + 80} ${y * .8}V${from}`;

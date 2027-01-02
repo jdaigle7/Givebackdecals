@@ -58,8 +58,6 @@ const GB = (() => {
   addEventListener('resize', ask);
 
   function start() {
-    document.querySelectorAll('[data-gives]').forEach((e) => (e.innerHTML = FACTS.gives.map(([n, d]) => `<li><span>${esc(n)}</span><b>$${d}</b></li>`).join('')));
-    document.querySelectorAll('[data-stores]').forEach((e) => (e.innerHTML = FACTS.stores.map(([n, s]) => `<li><a href="${FACTS.storeUrl}${s}" target="_blank" rel="noopener">${esc(n)}</a></li>`).join('')));
     document.querySelectorAll('[data-item]').forEach((el) => {
       const [k, c, i] = el.dataset.item.split(',');
       el.innerHTML = item(k, (el.dataset.text || 'YOUR|LOGO').split('|'), c, i);

@@ -25,14 +25,14 @@ form .btn{justify-self:start}
 .rise.in,.still .rise{opacity:1;transform:none}
 @media(max-width:760px){header nav{display:none}form .two{grid-template-columns:1fr}body{font-size:16px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-[data-gives] li{display:flex;justify-content:space-between;gap:20px;padding:9px 0;font-size:18px}
-[data-stores]{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-[data-stores] a{display:block;padding:12px 20px;border-radius:99px;font-weight:600;text-decoration:none}
+.give li{display:flex;justify-content:space-between;gap:20px;padding:9px 0;font-size:18px}
+.open ul{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.open ul a{display:block;padding:12px 20px;border-radius:99px;font-weight:600;text-decoration:none}
 .open p{font-size:19px;margin-top:12px}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:36px}
 .duo h3{font-size:26px;margin-bottom:12px}
 .about h2{margin-bottom:26px}
-@media(max-width:760px){.duo{grid-template-columns:1fr}[data-gives] li{font-size:16px}}
-[data-gives] b{flex:none}
+@media(max-width:760px){.duo{grid-template-columns:1fr}.give li{font-size:16px}}
+.give b{flex:none}
 header .btn{flex:none;white-space:nowrap}
 @media(max-width:760px){.brand{font-size:16px!important;line-height:1.2}header .btn{padding:8px 16px!important}}
