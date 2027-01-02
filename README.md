@@ -4,9 +4,8 @@ The homepage for Give Back Decals in Bowdoin, Maine. It brings in schools, teams
 
 | Part | What it is |
 |---|---|
-| `public/index.html` | The homepage. The items, "From the owner" and the reviews are filled in by `functions/index.js` |
+| `public/index.html` | The homepage. The items, the give-back section, the open stores, "From the owner" and the reviews are filled in by `functions/index.js` |
 | `functions/_lib/content.js` | What those parts say until they are changed in `/admin`, and how they are drawn |
-| `public/js/facts.js` | Give-back totals and open-store links |
 | `public/js/base.js`, `public/css/base.css` | Garment drawings, scroll code and the request form |
 | `public/admin/` | The owner's page (below) |
 | `functions/` | Cloudflare Pages Functions behind the homepage, the form, the photos and the admin page |
@@ -18,6 +17,8 @@ The homepage for Give Back Decals in Bowdoin, Maine. It brings in schools, teams
 Go to `/admin` on the site and log in with the `ADMIN_PASSWORD`. Changes show on the homepage as soon as they are saved.
 
 - **What goes in your store**: add photos of real work to each item (up to 12 each), and add, rename, reorder or remove items. An item shows its drawing until it has a photo.
+- **How much was given back**: turn the section on or off, and change its heading, words, groups and amounts. The line about $5 per item at the top of the page is edited here too.
+- **Open stores**: show or hide each store on the homepage, edit its name and link, add or remove stores, or turn the whole section off. This only changes the homepage, not the stores themselves.
 - **From the owner**: the heading, the words, a name and a photo. The logo shows until there is a photo.
 - **Reviews**: copy a review from the Facebook page and paste it in. They take turns on the homepage. New Facebook reviews do not appear by themselves. Facebook stopped sharing page reviews with other sites in [version 22 of its API](https://developers.facebook.com/docs/graph-api/changelog/version22.0/).
 - **Store requests**: read or delete them, and set the email address they go to.

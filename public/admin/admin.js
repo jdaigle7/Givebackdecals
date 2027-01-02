@@ -92,6 +92,13 @@ function part(key, value, title, help, body) {
 }
 addEventListener('beforeunload', (e) => { if (unsaved.size) e.preventDefault(); });
 
+// A tick box that sets obj[key].
+function tick(label, obj, key, changed) {
+  const box = h('input', { type: 'checkbox', onchange: () => { obj[key] = box.checked; changed(); } });
+  box.checked = obj[key];
+  return h('label', { class: 'check' }, box, label);
+}
+
 const DRAWINGS = { hoodie: 'Hoodie', tee: 'T-shirt', crew: 'Sweatshirt', longsleeve: 'Long sleeve', joggers: 'Joggers', decal: 'Decal', '': 'None (hidden until it has a photo)' };
 
 const itemsBody = (p) => [
@@ -113,6 +120,43 @@ const itemsBody = (p) => [
   h('p', { class: 'field' }, h('button', { type: 'button', class: 'btn soft', onclick: () => { p.value.list.push({ name: '', kind: '', color: '#0d47b8', photos: [] }); p.redraw(); } }, 'Add an item')),
   field('The line under the items', p.value, 'more', { area: 3, max: 400, changed: p.changed }),
 ];
+
+const giveBody = (p) => {
+  const g = p.value, total = h('small');
+  const add = () => {
+    const sum = g.list.reduce((n, r) => n + (Number(String(r.amount).replace(/[$,\s]/g, '')) || 0), 0);
+    total.textContent = `These add up to $${sum.toLocaleString('en-US', { minimumFractionDigits: sum % 1 ? 2 : 0, maximumFractionDigits: 2 })}. If your heading has a total in it, change it to match.`;
+  };
+  add();
+  return [
+    h('div', { class: 'field' }, tick('Show this section on the homepage', g, 'show', p.changed)),
+    h('div', { class: 'field' }, field('Heading', g, 'heading', { max: 100, changed: p.changed })),
+    h('div', { class: 'field' }, field('The words under it', g, 'text', { area: 3, max: 400, changed: p.changed })),
+    h('ul', { class: 'rows' }, ...g.list.map((r, i) => h('li', {},
+      h('div', { class: 'sum' }, field('Group', r, 'name', { max: 80, changed: p.changed }), field('Dollars', r, 'amount', { max: 12, changed: () => { add(); p.changed(); } })),
+      h('div', { class: 'tools' }, ...arrows(g.list, i, r.name || 'this group', p.redraw),
+        h('button', { type: 'button', class: 'btn plain', onclick: () => { g.list.splice(i, 1); p.redraw(); } }, 'Remove group'))))),
+    h('p', { class: 'field' }, h('button', { type: 'button', class: 'btn soft', onclick: () => { g.list.push({ name: '', amount: '' }); p.redraw(); } }, 'Add a group')),
+    h('p', { class: 'field' }, total),
+    field('Give-back line at the top of the homepage', g, 'promise', { max: 200, hint: 'This is separate from the section. It shows even when the section is off. Empty the box to hide it.', changed: p.changed }),
+  ];
+};
+
+const storesBody = (p) => {
+  const s = p.value;
+  return [
+    h('div', { class: 'field' }, tick('Show this section on the homepage', s, 'show', p.changed)),
+    h('div', { class: 'field' }, field('Heading', s, 'heading', { max: 100, changed: p.changed })),
+    h('div', { class: 'field' }, field('The words under it', s, 'text', { area: 2, max: 400, changed: p.changed })),
+    h('p', { class: 'field' }, h('button', { type: 'button', class: 'btn soft', onclick: () => { s.list.unshift({ name: '', url: '', show: true }); p.redraw(); } }, 'Add a store')),
+    h('ul', { class: 'rows' }, ...s.list.map((r, i) => h('li', {},
+      tick(r.name ? `Show ${r.name}` : 'Show this store', r, 'show', p.changed),
+      field('Store', r, 'name', { max: 80, changed: p.changed }),
+      field('Link', r, 'url', { max: 300, changed: p.changed }),
+      h('div', { class: 'tools' }, ...arrows(s.list, i, r.name || 'this store', p.redraw),
+        h('button', { type: 'button', class: 'btn plain', onclick: () => { s.list.splice(i, 1); p.redraw(); } }, 'Remove store'))))),
+  ];
+};
 
 const ownerBody = (p) => {
   const o = p.value;
@@ -156,6 +200,8 @@ async function load() {
   $('login').hidden = true; $('app').hidden = $('out').hidden = false;
   requests(s.requests);
   part('items', s.content.items, 'What goes in your store', 'Add photos of your work to each item. The first photo shows on the homepage, and people can tap it to see the rest.', itemsBody);
+  part('give', s.content.give, 'How much was given back', 'The colored section with the amounts each group earned.', giveBody);
+  part('stores', s.content.stores, 'Open stores', 'The links to your open stores. Untick a store to keep it off the homepage; the store itself stays open.', storesBody);
   part('owner', s.content.owner, 'From the owner', 'Your words and photo near the bottom of the homepage.', ownerBody);
   part('reviews', s.content.reviews, 'Reviews', 'These take turns on the homepage. To add one, copy it from your Facebook page and paste it here. A first name and last initial is enough.', reviewsBody);
   unsaved.clear();
